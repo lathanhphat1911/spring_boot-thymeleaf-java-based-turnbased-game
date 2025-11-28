@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>id</th>
+                <th>name</th>
+                <th>atk</th>
+                <th>def</th>
+                <th>spd</th>
+            </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${players}">
+            <td th:text="${p.id}"></td>
+            <td th:text="${p.name}"></td>
+            <td th:text="${p.atk}"></td>
+            <td th:text="${p.def}"></td>
+            <td th:text="${p.spd}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <tr th:each="i : ${inventory}">
+        <td th:text="${i.id}"></td>
+        <td th:text="${i.name}"></td>
+        <td th:text="${i.atkBoost}"></td>
+        <td th:text="${i.defBoost}"></td>
+        <td th:text="${i.spdBoost}"></td>
+        <td th:text="${i.itemType}"></td>
+        <td th:text="${i.uniqueEffect}"></td>
+    </tr>
+</body>
+</html>

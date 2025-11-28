@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+
+<div data-barba="wrapper">
+    <div data-barba="container">
+    
+    <div class="full">
+        <div th:if="${modalSet == true}" class="modal fade" id="exampleModal" tabindex="1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">New Item!</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" th:text="'You ve got: ' + ${itemGetName} + '  ATK: ' + ${itemGet.atkBoost}
+                    + '  DEF: ' + ${itemGet.defBoost} + '  SPD: ' + ${itemGet.spdBoost}">
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <span>
+            <div class="back">
+                <a th:classappend="${map_1} ? 'disabled-btn' : ''" class="btn btn-warning location" th:href="@{/api/game/{battle} (battle = 1)}">First Battle</a>
+            </div>
+            <div class="back_2">
+                <a th:classappend="${(map_1 ?: false) and !(map_2 ?: false)} ? '' : 'disabled-btn'"
+                   class="btn btn-warning location_2" th:href="@{/api/game/{battle} (battle = 2)}">First Battle</a>
+            </div>
+            <div class="back_3">
+                <a th:classappend="${(map_2 ?: false) and !(map_3 ?: false)} ? '' : 'disabled-btn'"
+                   class="btn btn-warning location_2" th:href="@{/api/game/{battle} (battle = 3)}">First Battle</a>
+            </div>
+            <div class="line"></div>
+        </span>
+    </div>
+    </div>
+</div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var myModal = new bootstrap.Modal(document.getElementById('exampleModal'));
+            myModal.show();
+        });
+    </script>
+    <script src="https://unpkg.com/@barba/core"></script>
+    <script>
+        barba.init({
+            transitions: [{
+                leave({ current }) {
+                    return new Promise(resolve => {
+                        current.container.classList.add("fade-out");
+                        setTimeout(resolve, 500);
+                    });
+                },
+                enter({ next }) {
+                    next.container.classList.add("fade-in");
+                }
+            }]
+        });
+
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+<style>
+    .fade-out { opacity: 0; transition: .5s; }
+    .fade-in { opacity: 0; animation: fadeIn .5s forwards; }
+
+    @keyframes fadeIn {
+        to { opacity: 1 }
+    }
+
+
+    .full{
+        width: 100vw;
+        height: 100vh;
+        padding: 0;
+        margin: 0;
+    }
+
+    .back{
+        left: 13%;
+        bottom: 22%;
+        position: fixed;
+        background-color: rgba(255, 0, 0, 0.0);
+        width: 10%;
+        height: 48%;
+        display: flex;
+        transition: 0.3s;
+        align-items: start;
+        justify-content: center;
+        border-radius: 20px;
+        rotate: 26deg;
+        cursor: pointer;
+    }
+
+    .back:hover{
+        background-color: rgba(255, 0, 0, 0.4);
+    }
+
+    .location{
+        display: block;
+        rotate: -26deg;
+        transition: 0.3s;
+    }
+    .location:hover{
+        transform: scale(1.3);
+        box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        transition: 0.3s;
+    }
+
+    .back_2{
+        left: 25%;
+        bottom: 28%;
+        position: fixed;
+        background-color: rgba(0, 255, 0, 0.0);
+        width: 30%;
+        height: 48%;
+        display: flex;
+        transition: 0.3s;
+        align-items: start;
+        justify-content: center;
+        border-radius: 20px;
+        cursor: pointer;
+    }
+
+    .back_2:hover{
+        background-color: rgba(0, 255, 0, 0.4);
+    }
+
+    .location_2{
+        display: block;
+        transition: 0.3s;
+    }
+    .location_2:hover{
+        transform: scale(1.3);
+        box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        transition: 0.3s;
+    }
+
+    .back_3{
+        left: 60%;
+        bottom: 68%;
+        position: fixed;
+        background-color: rgba(0, 0, 255, 0.0);
+        width: 20%;
+        height: 28%;
+        display: flex;
+        transition: 0.3s;
+        align-items: end;
+        justify-content: center;
+        border-radius: 20px;
+        cursor: pointer;
+    }
+
+    .back_3:hover{
+        background-color: rgba(0, 0, 255, 0.4);
+    }
+
+    .line {
+        position: absolute;
+        left: 31%;
+        top: 180px;
+        width: 4px;
+        height: 200px;
+        border-left: 4px dashed black;
+        rotate: 70deg;
+    }
+
+    .full span{
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        background-image: url("https://media.discordapp.net/attachments/1325460712771948616/1443908591131299910/map.png?ex=692ac82a&is=692976aa&hm=7b46c5d84f903b1c3b1987376bb3e33d3cba1ac949a10f689e04b2810c09b350&=&format=webp&quality=lossless&width=1562&height=776");
+        object-fit: cover;
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        display: block;
+    }
+
+    .disabled-btn {
+        pointer-events: none;
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+</style>
+</html>
